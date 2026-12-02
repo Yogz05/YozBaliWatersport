@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watersport Tanjung Benoa Bali - Paket Wisata Bahari Murah di Bali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        tropical: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-ocean-500 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ocean-500 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-ocean-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-water text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-lg sm:text-xl text-ocean-900 tracking-tight leading-none">YOZ BALI WATERSPORT</span>
+                        <span class="block text-xs font-semibold text-ocean-600 tracking-widest uppercase mt-1">Watersport Bali</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold text-ocean-600 transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#paket" class="text-sm font-medium text-slate-600 hover:text-ocean-600 transition-colors" data-i18n="nav_packages">Paket Watersport</a>
+                    <a href="#satuan" class="text-sm font-medium text-slate-600 hover:text-ocean-600 transition-colors" data-i18n="nav_single">Watersport Satuan</a>
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-600 hover:text-ocean-600 transition-colors" data-i18n="nav_about">Tentang Kami</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-ocean-600 transition-colors" data-i18n="nav_faq">FAQ</a>
+                </nav>
+
+                <!-- Right Actions: Language Switcher & CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <!-- Language Toggle -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button onclick="setLanguage('id')" id="btn-lang-id" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-ocean-700 shadow-sm transition-all">ID</button>
+                        <button onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all">EN</button>
+                    </div>
+                    <button onclick="openBookingModal(t('modal_consult_pkg'), '')" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-emerald-500/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="nav_book">Booking WA</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button onclick="toggleMobileLang()" id="mobile-lang-badge" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-ocean-700 border border-slate-200">ID</button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-ocean-600 bg-ocean-50" data-i18n="nav_home">Home</a>
+            <a href="#paket" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_packages">Paket Watersport</a>
+            <a href="#satuan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_single">Watersport Satuan</a>
+            <a href="#keunggulan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">Tentang Kami</a>
+            <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_faq">FAQ</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal(t('modal_consult_pkg'), '')" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow-md">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span data-i18n="mobile_cta_wa">Pesan Via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-ocean-900 text-white">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="/src/assets/images/hero_tanjung_benoa_showcase_1796220078440.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.src='https://placehold.co/1920x1080/0c4a6e/ffffff?text=Yoz+Bali+Watersport'"
+                 alt="Semua Aktivitas Watersport di Tanjung Benoa Bali" 
+                 class="w-full h-full object-cover object-center opacity-65 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-ocean-950/90 via-ocean-900/60 to-ocean-900/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-cyan-200 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span data-i18n="hero_badge">Pusat Wisata Bahari No. 1 di Bali Selatan</span>
+                </div>
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-6" data-i18n="hero_title">
+                    YOZ BALI WATERSPORT
+                </h1>
+                <p class="text-base sm:text-xl text-slate-200 leading-relaxed mb-8 max-w-2xl italic" data-i18n="hero_subtitle">
+                    Nikmati pengalaman liburan yang seru dan tak terlupakan bersama kami di Tanjung Benoa, Bali! Kami menghadirkan berbagai aktivitas Watersport yang menyenangkan dan penuh adrenalin.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#paket" class="inline-flex items-center justify-center gap-2.5 bg-tropical-500 hover:bg-tropical-600 text-slate-950 font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-tropical-500/30 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-tags"></i>
+                        <span data-i18n="hero_cta_pkg">Lihat Paket Hemat</span>
+                    </a>
+                    <button onclick="openBookingModal(t('modal_ask_promo'), '')" class="inline-flex items-center justify-center gap-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl text-emerald-400"></i>
+                        <span data-i18n="hero_cta_wa">Konsultasi Gratis</span>
+                    </button>
+                </div>
+
+                <!-- Trust Stats -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-white/15 max-w-xl">
+                    <div>
+                        <p class="font-heading font-extrabold text-2xl sm:text-3xl text-tropical-400">15+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_pkg">Paket Hemat</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-300">11+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_rides">Wahana Seru</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-400">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_ins">Asuransi Peserta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT & WHY CHOOSE US ==================== -->
+    <section id="keunggulan" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Image Collage -->
+                <div class="lg:col-span-5 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-50 aspect-[4/3]">
+                        <img src="/src/assets/images/tanjung_benoa_activities_1796214122387.jpg" 
+                             referrerpolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/800x600/0284c7/ffffff?text=Aktivitas+Watersport+Tanjung+Benoa'"
+                             alt="Kumpulan Aktivitas Watersport di Tanjung Benoa Bali" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-4 bg-ocean-900 text-white p-5 rounded-2xl shadow-xl border border-ocean-700 max-w-xs">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-tropical-500/20 text-tropical-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-van-shuttle text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-white" data-i18n="shuttle_title">Gratis Antar Jemput</p>
+                                <p class="text-xs text-slate-300 mt-0.5" data-i18n="shuttle_desc">Area Tanjung Benoa, Nusa Dua, Kuta, Jimbaran, Sanur (Min. 2 org)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Description & 4 Pillars -->
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ocean-600" data-i18n="about_eyebrow">TENTANG YOZ BALI WATERSPORT</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 mt-2 mb-5" data-i18n="about_title">
+                        Surga Tropis Aktivitas Wisata Bahari di Bali Selatan
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4" data-i18n-html="about_p1">
+                        Yoz Bali Watersport hadir memberikan layanan wisata air terbaik di Pantai Tanjung Benoa, Bali Selatan. Kami menawarkan <strong>11 Jenis Wahana Watersport</strong> serta <strong>15 Paket Kombinasi Hemat</strong> yang dirancang khusus untuk liburan seru bersama keluarga, pasangan, maupun rombongan kantor.
+                    </p>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8" data-i18n="about_p2">
+                        Peralatan keselamatan standar internasional dan instruktur profesional berpengalaman siap mendampingi setiap aktivitas Anda di atas maupun di bawah air.
+                    </p>
+
+                    <!-- Kenapa Memilih Kami (4 Cards) -->
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-4" data-i18n="why_title">Kenapa Memilih Kami?</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-ocean-200 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-face-smile-beam text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="pillar1_title">Pelayanan Staff Ramah</h4>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n="pillar1_desc">Tim pemandu & kru pantai yang sigap, komunikatif, dan bersahabat.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-ocean-200 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wallet text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="pillar2_title">Harga Watersport Terhemat</h4>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n="pillar2_desc">Harga promo pemesanan online jauh lebih hemat dibanding harga publish di lokasi.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-ocean-200 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="pillar3_title">Wahana Watersport Terbaik</h4>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n="pillar3_desc">Peralatan modern terawat mulai dari Jet Ski, Parasailing, hingga Sea Walker.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-ocean-200 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="pillar4_title">Asuransi Bagi Semua Peserta</h4>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n="pillar4_desc">Setiap transaksi sudah termasuk perlindungan asuransi resmi & fasilitas loker.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAKET TANJUNG BENOA WATERSPORT (15 PAKET) ==================== -->
+    <section id="paket" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ocean-100 text-ocean-700 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="pkg_badge">
+                    Promo Diskon Online Hingga 50%
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4" data-i18n="pkg_heading">
+                    Paket Yoz Bali Watersport
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="pkg_desc">
+                    Paket hemat Watersport Tanjung Benoa terdiri dari kombinasi 3 hingga 4 jenis wahana permainan favorit. Harga sudah termasuk peralatan lengkap, instruktur, loker, asuransi, dan gratis antar-jemput (min. 2 orang).
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="package-filters">
+                <button onclick="filterPackages('all')" data-filter="all" class="pkg-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ocean-600 text-white shadow-sm transition-all" data-i18n="pkg_filter_all">
+                    Semua Paket (15)
+                </button>
+            </div>
+
+            <!-- Packages Grid (Rendered via JS) -->
+            <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA BANNER WHATSAPP ==================== -->
+    <section class="py-12 bg-gradient-to-r from-ocean-800 via-ocean-700 to-cyan-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-10">
+                <div class="text-center lg:text-left">
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl mb-2" data-i18n="cta_mid_title">
+                        Pemesanan Aktivitas Watersport di Tanjung Benoa Secara Online
+                    </h3>
+                    <p class="text-cyan-100 text-sm sm:text-base max-w-2xl" data-i18n="cta_mid_desc">
+                        Dapatkan harga spesial online tanpa biaya tersembunyi! Hubungi tim reservasi kami via WhatsApp untuk jadwal penjemputan atau kustomisasi paket grup.
+                    </p>
+                </div>
+                <button onclick="openBookingModal(t('modal_online_res'), '')" class="shrink-0 inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-emerald-950/20 transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span data-i18n="cta_mid_btn">WhatsApp Kami Sekarang</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WATERSPORT SATUAN (11 WAHANA) ==================== -->
+    <section id="satuan" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ocean-600" data-i18n="single_eyebrow">Pilih Permainan Favorit Anda</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2" data-i18n="single_heading">
+                        Wahana Aktivitas Watersport Satuan
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="single_desc">
+                        Selain paket kombinasi, kami juga menyediakan 11 jenis kegiatan watersport satuan yang dapat Anda pilih sesuai selera.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-500 bg-slate-100 px-4 py-2.5 rounded-xl border border-slate-200">
+                    <i class="fa-solid fa-circle-info text-ocean-600 mr-1.5"></i>
+                    <span data-i18n="single_info">Harga satuan sudah termasuk peralatan & asuransi</span>
+                </div>
+            </div>
+
+            <!-- Single Activities Grid (Rendered via JS) -->
+            <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Single rides injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ & INFO PENTING ==================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-ocean-600" data-i18n="faq_eyebrow">Informasi & Ketentuan</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2" data-i18n="faq_heading">
+                    Pertanyaan yang Sering Diajukan (FAQ)
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-ocean-600 transition-colors">
+                        <span class="text-sm sm:text-base" data-i18n="faq1_q">Apakah harga paket sudah termasuk antar jemput hotel?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" data-i18n-html="faq1_a">
+                        Ya! Gratis layanan antar-jemput pulang pergi (PP) berlaku untuk pemesanan paket watersport minimal <strong>2 orang</strong> dengan area penjemputan meliputi Tanjung Benoa, Nusa Dua, Jimbaran dan Sanur.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-ocean-600 transition-colors">
+                        <span class="text-sm sm:text-base" data-i18n="faq2_q">Jam berapa waktu terbaik untuk bermain watersport di Tanjung Benoa?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" data-i18n-html="faq2_a">
+                        Operasional watersport buka mulai pukul <strong>09.00 hingga 16.00 WITA</strong>. Waktu terbaik adalah pagi hari antara pukul 09.00 – 12.00 WITA karena kondisi air laut pasang dan cuaca cerah bersahabat.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-ocean-600 transition-colors">
+                        <span class="text-sm sm:text-base" data-i18n="faq3_q">Bagaimana cara pembayaran dan apakah bisa bayar di lokasi?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" data-i18n-html="faq3_a">
+                        Sangat mudah! Anda cukup melakukan reservasi tanggal & pilihan paket melalui formulir WhatsApp di website ini untuk mengunci harga promo online. Pembayaran dapat dilakukan langsung di lokasi (Cash/QRIS/Transfer) sebelum aktivitas dimulai.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-ocean-600 transition-colors">
+                        <span class="text-sm sm:text-base" data-i18n="faq4_q">Perlengkapan apa saja yang perlu dibawa peserta?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3" data-i18n-html="faq4_a">
+                        Anda disarankan membawa pakaian ganti, sunblock/tabir surya, kacamata hitam, dan kamera tahan air (opsional). Kami sudah menyediakan pelampung (life jacket), perlengkapan selam, ruang bilas/kamar mandi, serta loker penyimpanan barang.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FINAL CTA BANNER ==================== -->
+    <section class="relative py-20 bg-ocean-950 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25">
+            <img src="/src/assets/images/all_watersport_banner_1796213408630.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.src='https://placehold.co/1920x600/082f49/ffffff?text=Yoz+Bali+Watersport'"
+                 alt="Gabungan Aktivitas Watersport Bali" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mb-4 text-black" data-i18n="final_cta_title">
+                Rasakan Sensasi Bermain Watersport yang Berbeda di Bali Bersama Kami!
+            </h2>
+            <p class="text-black text-base sm:text-lg mb-8" data-i18n="final_cta_desc">
+                Booking secara online untuk kegiatan watersport yang Anda sukai bersama keluarga & sahabat sekarang juga.
+            </p>
+            <button onclick="openBookingModal(t('modal_book_now'), '')" class="inline-flex items-center gap-3 bg-tropical-500 hover:bg-tropical-600 text-slate-950 font-extrabold text-base sm:text-lg px-9 py-4 rounded-2xl shadow-xl shadow-tropical-500/25 transition-all hover:-translate-y-1">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span data-i18n="final_cta_btn">Pesan Sekarang !</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800 items-start">
+                <!-- Col 1: Brand & Address -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-water text-lg"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">YOZ BALI WATERSPORT</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md mb-5" data-i18n="footer_desc">
+                        Operator resmi aktivitas wisata bahari dan paket watersport murah di Tanjung Benoa, Nusa Dua, Bali. Mengutamakan keselamatan, kenyamanan, dan kepuasan liburan Anda.
+                    </p>
+                    <div class="space-y-2 text-sm text-slate-300">
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-ocean-400 w-4"></i>
+                            <span data-i18n="footer_address">Jl. Pratama, Tanjung Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-clock text-ocean-400 w-4"></i>
+                            <span data-i18n="footer_hours">Buka Setiap Hari: 09.00 – 16.00 WITA</span>
+                        </p>
+                    </div>
+                    <!-- Social Media -->
+                    <div class="flex items-center gap-3 mt-6">
+                        <a href="#home" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-ocean-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#home" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#home" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Brand Logo -->
+                <div class="flex items-center justify-start md:justify-center lg:col-start-3 self-center">
+                    <a href="#home" class="inline-block bg-white rounded-2xl p-3 shadow-lg hover:scale-105 transition-transform">
+                        <img src="/public/assets/aistudio/Yoz_Watersport_Bali_Logo_b5e3120b.png"
+                             referrerpolicy="no-referrer"
+                             alt="Yoz Watersport Bali Logo"
+                             class="w-44 sm:w-52 h-auto object-contain">
+                    </a>
+                </div>
+
+                <!-- Col 3: Watersport Links -->
+                <div class="lg:col-start-4 md:justify-self-end text-left">
+                    <h4 class="font-heading font-bold text-white text-base mb-4" data-i18n="footer_col2_title">Watersport</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#paket" class="hover:text-ocean-400 transition-colors" data-i18n="footer_link_pkg">Paket Watersport Hemat</a></li>
+                        <li><a href="#satuan" class="hover:text-ocean-400 transition-colors" data-i18n="footer_link_single">Watersport Satuan</a></li>
+                        <li><a href="#keunggulan" class="hover:text-ocean-400 transition-colors" data-i18n="footer_link_about">Tentang Kami</a></li>
+                        <li><a href="#faq" class="hover:text-ocean-400 transition-colors" data-i18n="footer_link_terms">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p data-i18n="footer_copy">Copyright @ 2026 Yoz Bali Watersport. All Right Reserved</p>
+                <p data-i18n="footer_note">Harga spesial berlaku khusus pemesanan online via website.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP WIDGET ==================== -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Mini Chat Bubble -->
+        <div id="wa-chat-bubble" class="mb-3 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-4 max-w-[260px] transition-all">
+            <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span data-i18n="wa_admin_status">Admin Reservasi Online</span>
+                </span>
+                <button onclick="document.getElementById('wa-chat-bubble').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="wa_bubble_msg">
+                Halo! Ada yang bisa kami bantu untuk pemesanan paket watersport hari ini? :)
+            </p>
+        </div>
+
+        <button onclick="openBookingModal(t('modal_chat_admin'), '')" class="flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3.5 rounded-full shadow-xl shadow-emerald-600/30 transition-transform hover:scale-105">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="text-sm hidden sm:inline" data-i18n="wa_float_btn">Pesan Watersport Sekarang!</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL DETAIL & BOOKING WHATSAPP ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-ocean-700 to-cyan-600 px-6 py-5 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-cyan-100 uppercase tracking-wider" data-i18n="modal_subtitle">Formulir Reservasi Online</span>
+                    <h3 id="modal-title" class="font-heading font-bold text-xl mt-0.5">Paket Watersport 1</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <!-- Selected Item Summary Box -->
+                <div id="modal-summary-box" class="bg-ocean-50 border border-ocean-100 rounded-2xl p-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-semibold text-ocean-700" data-i18n="modal_selected_label">Pilihan Aktivitas:</span>
+                        <span id="modal-price-tag" class="text-sm font-extrabold text-ocean-700 bg-white px-3 py-1 rounded-lg shadow-sm">Rp275rb /orang</span>
+                    </div>
+                    <p id="modal-details-text" class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Termasuk: Parasailing, Banana Boat, Jet Ski, Loker, Instruktur & Asuransi.
+                    </p>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="wa-booking-form" onsubmit="submitWhatsAppBooking(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_name_label">Nama Pemesan *</label>
+                        <input type="text" id="book-name" required placeholder="Contoh: Budi Santoso" data-i18n-placeholder="form_name_placeholder" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_date_label">Tanggal Main *</label>
+                            <input type="date" id="book-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_pax_label">Jumlah Peserta *</label>
+                            <input type="number" id="book-pax" min="1" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_hotel_label">Hotel / Lokasi Penjemputan (Opsional)</label>
+                        <input type="text" id="book-hotel" placeholder="Contoh: Hotel Aston Kuta / Datang Sendiri" data-i18n-placeholder="form_hotel_placeholder" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-500">
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                        <button type="submit" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span data-i18n="form_submit_btn">Kirim Pesanan ke WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        // Nomor WhatsApp Resmi Admin (Ganti dengan nomor bisnis asli)
+        const WHATSAPP_NUMBER = "6281337033390";
+
+        // Data 15 Paket Watersport sesuai referensi tanjungbenoawatersport.id
+        const packagesData = [
+            {
+                id: 1,
+                name: "Paket Watersport 1",
+                price: "Rp275rb",
+                numericPrice: 275,
+                badge: "Terlaris",
+                categories: ["budget", "jetski"],
+                rides: ["Parasailing Adventure", "Banana Boat", "Jet Ski (With Instructor)"],
+                image: "/src/assets/images/banana_boat_bali_1796211413326.jpg"
+            },
+            {
+                id: 2,
+                name: "Paket Watersport 2",
+                price: "Rp325rb",
+                numericPrice: 325,
+                badge: "Favorit Keluarga",
+                categories: ["budget"],
+                rides: ["Parasailing Adventure", "Banana Boat", "Flying Fish"],
+                image: "/src/assets/images/fly_fish_watersport_bali_1796211685337.jpg"
+            },
+            {
+                id: 3,
+                name: "Paket Watersport 3",
+                price: "Rp375rb",
+                numericPrice: 375,
+                badge: "",
+                categories: [],
+                rides: ["Snorkeling", "Banana Boat", "Flying Fish"],
+                image: "/src/assets/images/snorkeling_bali_1796211416300.jpg"
+            },
+            {
+                id: 4,
+                name: "Paket Watersport 4",
+                price: "Rp450rb",
+                numericPrice: 450,
+                badge: "",
+                categories: ["diving"],
+                rides: ["Parasailing Adventure", "Scuba Diving", "Banana Boat"],
+                image: "/src/assets/images/scuba_diving_bali_1796211594854.jpg"
+            },
+            {
+                id: 5,
+                name: "Paket Watersport 5",
+                price: "Rp550rb",
+                numericPrice: 550,
+                badge: "Adrenalin",
+                categories: ["diving"],
+                rides: ["Parasailing Adventure", "Scuba Diving", "Flying Fish"],
+                image: "/src/assets/images/parasailing_card_bali_1796211594861.jpg"
+            },
+            {
+                id: 6,
+                name: "Paket Watersport 6",
+                price: "Rp500rb",
+                numericPrice: 500,
+                badge: "",
+                categories: ["diving"],
+                rides: ["Scuba Diving", "Parasailing Adventure", "Rolling Donut"],
+                image: "/src/assets/images/rolling_donut_bali_1796211595463.jpg"
+            },
+            {
+                id: 7,
+                name: "Paket Watersport 7",
+                price: "Rp525rb",
+                numericPrice: 525,
+                badge: "Populer",
+                categories: ["diving"],
+                rides: ["Ocean Sea Walker", "Banana Boat", "Parasailing Adventure"],
+                image: "/src/assets/images/sea_walker_bali_1796211851094.jpg"
+            },
+            {
+                id: 8,
+                name: "Paket Watersport 8",
+                price: "Rp300rb",
+                numericPrice: 300,
+                badge: "Ramah Anak",
+                categories: ["budget"],
+                rides: ["Glass Bottom Boat", "Wisata Pulau Penyu", "Snorkeling"],
+                image: "/src/assets/images/wild_adult_turtles_bali_1796212534752.jpg"
+            },
+            {
+                id: 9,
+                name: "Paket Watersport 9",
+                price: "Rp225rb",
+                numericPrice: 225,
+                badge: "Paling Hemat",
+                categories: ["budget"],
+                rides: ["Parasailing Adventure", "Banana Boat", "Rolling Donut"],
+                image: "/src/assets/images/banana_donut_bali_1796211851636.jpg"
+            },
+            {
+                id: 10,
+                name: "Paket Watersport 10",
+                price: "Rp275rb",
+                numericPrice: 275,
+                badge: "",
+                categories: ["budget"],
+                rides: ["Parasailing Adventure", "Banana Boat", "Snorkeling"],
+                image: "/src/assets/images/combo_parasail_banana_snorkel_1796212064743.jpg"
+            },
+            {
+                id: 11,
+                name: "Paket Watersport 11",
+                price: "Rp500rb",
+                numericPrice: 500,
+                badge: "",
+                categories: ["jetski", "diving"],
+                rides: ["Parasailing Adventure", "Jet Ski (With Instructor)", "Scuba Diving"],
+                image: "/src/assets/images/combo_jetski_parasail_scuba_1796212535979.jpg"
+            },
+            {
+                id: 12,
+                name: "Paket Watersport 12",
+                price: "Rp525rb",
+                numericPrice: 525,
+                badge: "",
+                categories: ["jetski"],
+                rides: ["Parasailing Adventure", "Snorkeling", "Jet Ski (With Instructor)"],
+                image: "/src/assets/images/combo_snorkel_parasail_jetski_a_1796212535615.jpg"
+            },
+            {
+                id: 13,
+                name: "Paket Watersport 13",
+                price: "Rp350rb",
+                numericPrice: 350,
+                badge: "Best Value",
+                categories: ["budget", "jetski"],
+                rides: ["Parasailing Adventure", "Jet Ski (With Instructor)", "Flying Fish"],
+                image: "/src/assets/images/combo_jetski_flyfish_parasail_1796212536712.jpg"
+            },
+            {
+                id: 14,
+                name: "Paket Watersport 14",
+                price: "Rp350rb",
+                numericPrice: 350,
+                badge: "",
+                categories: ["budget", "jetski"],
+                rides: ["Parasailing Adventure", "Snorkeling", "Jet Ski (With Instructor)"],
+                image: "/src/assets/images/combo_snorkel_parasail_jetski_b_1796212535665.jpg"
+            },
+            {
+                id: 15,
+                name: "Paket Watersport 15",
+                price: "Rp425rb",
+                numericPrice: 425,
+                badge: "4 Wahana Lengkap",
+                categories: ["jetski"],
+                rides: ["Parasailing Adventure", "Banana Boat", "Snorkeling", "Jet Ski (With Instructor)"],
+                image: "/src/assets/images/combo_4_rides_bali_1796212536956.jpg"
+            }
+        ];
+
+        // Data 11 Wahana Watersport Satuan
+        const singleActivitiesData = [
+            {
+                name: "Banana Boat",
+                duration: "15 Menit",
+                price: "Rp80rb",
+                desc: "Perahu karet berbentuk pisang ditarik speedboat seru bersama teman atau keluarga.",
+                icon: "fa-ship",
+                image: "/src/assets/images/single_banana_boat_1796219151427.jpg"
+            },
+            {
+                name: "Parasailing Adventure",
+                duration: "1 Putaran (±6 Menit)",
+                price: "Rp150rb",
+                desc: "Terbang tinggi di atas pantai Tanjung Benoa menikmati panorama laut biru dari udara.",
+                icon: "fa-parachute-box",
+                image: "/src/assets/images/single_parasailing_1796219402136.jpg"
+            },
+            {
+                name: "Jet Ski (With Instructor)",
+                duration: "15 Menit",
+                price: "Rp160rb",
+                desc: "Pacu adrenalin membelah ombak dengan motor air bertenaga didampingi instruktur.",
+                icon: "fa-gauge-high",
+                image: "/src/assets/images/single_jetski_1796219403688.jpg"
+            },
+            {
+                name: "Rolling Donut",
+                duration: "15 Menit",
+                price: "Rp100rb",
+                desc: "Duduk di atas ban donat raksasa yang berputar-putar seru di atas permukaan air.",
+                icon: "fa-life-ring",
+                image: "/src/assets/images/rolling_donut_bali_1796211595463.jpg"
+            },
+            {
+                name: "Flying Fish",
+                duration: "2x Terbang (±10 Menit)",
+                price: "Rp165rb",
+                desc: "Sensasi melayang terbang melawan angin di atas perahu karet khusus.",
+                icon: "fa-plane-up",
+                image: "/src/assets/images/fly_fish_watersport_bali_1796211685337.jpg"
+            },
+            {
+                name: "Snorkeling",
+                duration: "1 Jam",
+                price: "Rp140rb",
+                desc: "Menjelajahi keindahan ikan hias tropis dan terumbu karang dangkal yang jernih.",
+                icon: "fa-mask-snorkel",
+                image: "/src/assets/images/snorkeling_bali_1796211416300.jpg"
+            },
+            {
+                name: "Scuba Diving",
+                duration: "1x Dive (±30 Menit)",
+                price: "Rp325rb",
+                desc: "Menyelam lebih dalam menyapa biota laut Bali bersama instruktur selam bersertifikat.",
+                icon: "fa-water",
+                image: "/src/assets/images/scuba_diving_bali_1796211594854.jpg"
+            },
+            {
+                name: "Ocean Sea Walker",
+                duration: "30 Menit",
+                price: "Rp350rb",
+                desc: "Berjalan santai di dasar laut menggunakan helm oksigen kedap air tanpa perlu bisa berenang.",
+                icon: "fa-person-swimming",
+                image: "/src/assets/images/sea_walker_bali_1796211851094.jpg"
+            },
+            {
+                name: "Glass Bottom Boat + Pulau Penyu",
+                duration: "1 - 1.5 Jam",
+                price: "Rp350rb /Boat",
+                desc: "Melihat pemandangan bawah laut dari kaca perahu menuju konservasi Penyu Hijau.",
+                icon: "fa-compass",
+                image: "/src/assets/images/tanjung_benoa_boat_1796221688512.jpg"
+            },
+            {
+                name: "Wakeboarding",
+                duration: "15 Menit",
+                price: "Rp250rb",
+                desc: "Meluncur di atas papan seluncur air sambil ditarik kecepatan speedboat.",
+                icon: "fa-person-skiing",
+                image: "/src/assets/images/single_wakeboarding_1796219685796.jpg"
+            },
+            {
+                name: "Flyboard Bali",
+                duration: "20 Menit",
+                price: "Rp550rb",
+                desc: "Terbang melayang di atas permukaan laut dengan dorongan tekanan air jet futuristik.",
+                icon: "fa-jet-fighter-up",
+                image: "/src/assets/images/single_flyboard_1796219684152.jpg"
+            }
+        ];
+
+        // Translation dictionaries (ID / EN)
+        let currentLang = 'id';
+        let currentFilter = 'all';
+
+        const translations = {
+            id: {
+                page_title: "YOZ BALI WATERSPORT - Paket Wisata Bahari Murah di Bali",
+                nav_home: "Home",
+                nav_packages: "Paket Watersport",
+                nav_single: "Watersport Satuan",
+                nav_about: "Tentang Kami",
+                nav_faq: "FAQ",
+                nav_book: "Booking WA",
+                mobile_cta_wa: "Pesan Via WhatsApp",
+                hero_badge: "Pusat Wisata Bahari No. 1 di Bali Selatan",
+                hero_title: "YOZ BALI WATERSPORT",
+                hero_subtitle: "Nikmati pengalaman liburan yang seru dan tak terlupakan bersama kami di Tanjung Benoa, Bali! Kami menghadirkan berbagai aktivitas Watersport yang menyenangkan dan penuh adrenalin.",
+                hero_cta_pkg: "Lihat Paket Hemat",
+                hero_cta_wa: "Konsultasi Gratis",
+                stat_pkg: "Paket Hemat",
+                stat_rides: "Wahana Seru",
+                stat_ins: "Asuransi Peserta",
+                shuttle_title: "Gratis Antar Jemput",
+                shuttle_desc: "Area Tanjung Benoa, Nusa Dua, Kuta, Jimbaran, Sanur (Min. 2 org)",
+                about_eyebrow: "TENTANG YOZ BALI WATERSPORT",
+                about_title: "Surga Tropis Aktivitas Wisata Bahari di Bali Selatan",
+                about_p1: "Yoz Bali Watersport hadir memberikan layanan wisata air terbaik di Pantai Tanjung Benoa, Bali Selatan. Kami menawarkan <strong>11 Jenis Wahana Watersport</strong> serta <strong>15 Paket Kombinasi Hemat</strong> yang dirancang khusus untuk liburan seru bersama keluarga, pasangan, maupun rombongan kantor.",
+                about_p2: "Peralatan keselamatan standar internasional dan instruktur profesional berpengalaman siap mendampingi setiap aktivitas Anda di atas maupun di bawah air.",
+                why_title: "Kenapa Memilih Kami?",
+                pillar1_title: "Pelayanan Staff Ramah",
+                pillar1_desc: "Tim pemandu & kru pantai yang sigap, komunikatif, dan bersahabat.",
+                pillar2_title: "Harga Watersport Terhemat",
+                pillar2_desc: "Harga promo pemesanan online jauh lebih hemat dibanding harga publish di lokasi.",
+                pillar3_title: "Wahana Watersport Terbaik",
+                pillar3_desc: "Peralatan modern terawat mulai dari Jet Ski, Parasailing, hingga Sea Walker.",
+                pillar4_title: "Asuransi Bagi Semua Peserta",
+                pillar4_desc: "Setiap transaksi sudah termasuk perlindungan asuransi resmi & fasilitas loker.",
+                pkg_badge: "Promo Diskon Online Hingga 50%",
+                pkg_heading: "Paket Yoz Bali Watersport",
+                pkg_desc: "Paket hemat Watersport Tanjung Benoa terdiri dari kombinasi 3 hingga 4 jenis wahana permainan favorit. Harga sudah termasuk peralatan lengkap, instruktur, loker, asuransi, dan gratis antar-jemput (min. 2 orang).",
+                pkg_filter_all: "Semua Paket (15)",
+                per_person: "/orang",
+                pkg_card_note: "Gratis antar & jemput (Min. booking 2 orang) include loker, instruktur & asuransi.",
+                pkg_card_btn: "Pilih & Booking Paket",
+                pkg_included_prefix: "Termasuk:",
+                cta_mid_title: "Pemesanan Aktivitas Watersport di Tanjung Benoa Secara Online",
+                cta_mid_desc: "Dapatkan harga spesial online tanpa biaya tersembunyi! Hubungi tim reservasi kami via WhatsApp untuk jadwal penjemputan atau kustomisasi paket grup.",
+                cta_mid_btn: "WhatsApp Kami Sekarang",
+                single_eyebrow: "Pilih Permainan Favorit Anda",
+                single_heading: "Wahana Aktivitas Watersport Satuan",
+                single_desc: "Selain paket kombinasi, kami juga menyediakan 11 jenis kegiatan watersport satuan yang dapat Anda pilih sesuai selera.",
+                single_info: "Harga satuan sudah termasuk peralatan & asuransi",
+                single_price_label: "Harga Online",
+                single_book_btn: "Pesan",
+                single_modal_prefix: "Watersport Satuan:",
+                faq_eyebrow: "Informasi & Ketentuan",
+                faq_heading: "Pertanyaan yang Sering Diajukan (FAQ)",
+                faq1_q: "Apakah harga paket sudah termasuk antar jemput hotel?",
+                faq1_a: "Ya! Gratis layanan antar-jemput pulang pergi (PP) berlaku untuk pemesanan paket watersport minimal <strong>2 orang</strong> dengan area penjemputan meliputi Tanjung Benoa, Nusa Dua, Jimbaran dan Sanur.",
+                faq2_q: "Jam berapa waktu terbaik untuk bermain watersport di Tanjung Benoa?",
+                faq2_a: "Operasional watersport buka mulai pukul <strong>09.00 hingga 16.00 WITA</strong>. Waktu terbaik adalah pagi hari antara pukul 09.00 – 12.00 WITA karena kondisi air laut pasang dan cuaca cerah bersahabat.",
+                faq3_q: "Bagaimana cara pembayaran dan apakah bisa bayar di lokasi?",
+                faq3_a: "Sangat mudah! Anda cukup melakukan reservasi tanggal & pilihan paket melalui formulir WhatsApp di website ini untuk mengunci harga promo online. Pembayaran dapat dilakukan langsung di lokasi (Cash/QRIS/Transfer) sebelum aktivitas dimulai.",
+                faq4_q: "Perlengkapan apa saja yang perlu dibawa peserta?",
+                faq4_a: "Anda disarankan membawa pakaian ganti, sunblock/tabir surya, kacamata hitam, dan kamera tahan air (opsional). Kami sudah menyediakan pelampung (life jacket), perlengkapan selam, ruang bilas/kamar mandi, serta loker penyimpanan barang.",
+                final_cta_title: "Rasakan Sensasi Bermain Watersport yang Berbeda di Bali Bersama Kami!",
+                final_cta_desc: "Booking secara online untuk kegiatan watersport yang Anda sukai bersama keluarga & sahabat sekarang juga.",
+                final_cta_btn: "Pesan Sekarang !",
+                footer_desc: "Operator resmi aktivitas wisata bahari dan paket watersport murah di Tanjung Benoa, Nusa Dua, Bali. Mengutamakan keselamatan, kenyamanan, dan kepuasan liburan Anda.",
+                footer_address: "Jl. Pratama, Tanjung Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali",
+                footer_hours: "Buka Setiap Hari: 09.00 – 16.00 WITA",
+                footer_col2_title: "Watersport",
+                footer_link_pkg: "Paket Watersport Hemat",
+                footer_link_single: "Watersport Satuan",
+                footer_link_about: "Tentang Kami",
+                footer_link_terms: "Syarat & Ketentuan",
+                footer_copy: "Copyright @ 2026 Yoz Bali Watersport. All Right Reserved",
+                footer_note: "Harga spesial berlaku khusus pemesanan online via website.",
+                wa_admin_status: "Admin Reservasi Online",
+                wa_bubble_msg: "Halo! Ada yang bisa kami bantu untuk pemesanan paket watersport hari ini? :)",
+                wa_float_btn: "Pesan Watersport Sekarang!",
+                modal_subtitle: "Formulir Reservasi Online",
+                modal_selected_label: "Pilihan Aktivitas:",
+                modal_default_details: "Termasuk peralatan keselamatan, loker, instruktur & asuransi.",
+                modal_consult_pkg: "Konsultasi Paket Watersport",
+                modal_ask_promo: "Tanya Promo Watersport Bali",
+                modal_online_res: "Reservasi Online Watersport",
+                modal_book_now: "Booking Watersport Tanjung Benoa",
+                modal_chat_admin: "Chat Admin Watersport",
+                form_name_label: "Nama Pemesan *",
+                form_name_placeholder: "Contoh: Budi Santoso",
+                form_date_label: "Tanggal Main *",
+                form_pax_label: "Jumlah Peserta *",
+                form_hotel_label: "Hotel / Lokasi Penjemputan (Opsional)",
+                form_hotel_placeholder: "Contoh: Hotel Aston Kuta / Datang Sendiri",
+                form_submit_btn: "Kirim Pesanan ke WhatsApp",
+                wa_self_arrival: "Datang Sendiri ke Lokasi",
+                wa_greeting: "Halo YOZ BALI WATERSPORT,",
+                wa_intro: "Saya ingin melakukan reservasi online:",
+                wa_label_choice: "Pilihan:",
+                wa_label_detail: "Detail:",
+                wa_label_name: "Nama Pemesan:",
+                wa_label_date: "Tanggal Main:",
+                wa_label_pax: "Jumlah Peserta:",
+                wa_pax_unit: "Orang",
+                wa_label_pickup: "Lokasi Jemput:",
+                wa_closing: "Mohon info ketersediaan jadwalnya. Terima kasih!"
+            },
+            en: {
+                page_title: "YOZ BALI WATERSPORT - Affordable Marine Tourism Packages in Bali",
+                nav_home: "Home",
+                nav_packages: "Watersport Packages",
+                nav_single: "Single Activities",
+                nav_about: "About Us",
+                nav_faq: "FAQ",
+                nav_book: "Book via WA",
+                mobile_cta_wa: "Book via WhatsApp",
+                hero_badge: "#1 Marine Tourism Hub in South Bali",
+                hero_title: "YOZ BALI WATERSPORT",
+                hero_subtitle: "Enjoy a fun and unforgettable holiday experience with us in Tanjung Benoa, Bali! We bring you a variety of exciting, adrenaline-filled watersport activities.",
+                hero_cta_pkg: "View Combo Packages",
+                hero_cta_wa: "Free Consultation",
+                stat_pkg: "Combo Packages",
+                stat_rides: "Exciting Rides",
+                stat_ins: "Full Insurance",
+                shuttle_title: "Free Hotel Transfer",
+                shuttle_desc: "Tanjung Benoa, Nusa Dua, Kuta, Jimbaran, Sanur areas (Min. 2 pax)",
+                about_eyebrow: "ABOUT YOZ BALI WATERSPORT",
+                about_title: "Tropical Paradise for Marine Watersport Activities in South Bali",
+                about_p1: "Yoz Bali Watersport provides the finest water tourism services at Tanjung Benoa Beach, South Bali. We offer <strong>11 Types of Watersport Rides</strong> and <strong>15 Value Combo Packages</strong> specially designed for a fun holiday with family, couples, or corporate groups.",
+                about_p2: "International-standard safety equipment and experienced professional instructors are ready to accompany every activity you enjoy above and below the water.",
+                why_title: "Why Choose Us?",
+                pillar1_title: "Friendly Staff Service",
+                pillar1_desc: "Attentive, communicative, and friendly guide & beach crew team.",
+                pillar2_title: "Best Value Watersport Prices",
+                pillar2_desc: "Online booking promo rates are much more affordable than walk-in publish rates.",
+                pillar3_title: "Top Watersport Rides",
+                pillar3_desc: "Modern well-maintained equipment from Jet Ski and Parasailing to Sea Walker.",
+                pillar4_title: "Insurance for All Participants",
+                pillar4_desc: "Every booking includes official insurance coverage & locker facilities.",
+                pkg_badge: "Online Promo Discount Up to 50%",
+                pkg_heading: "Yoz Bali Watersport Packages",
+                pkg_desc: "Tanjung Benoa Watersport value packages combine 3 to 4 favorite water rides. Prices include complete equipment, instructor, locker, insurance, and free hotel pickup & drop-off (min. 2 pax).",
+                pkg_filter_all: "All Packages (15)",
+                per_person: "/person",
+                pkg_card_note: "Free pickup & drop-off (Min. 2 pax) includes locker, instructor & insurance.",
+                pkg_card_btn: "Select & Book Package",
+                pkg_included_prefix: "Includes:",
+                cta_mid_title: "Book Watersport Activities in Tanjung Benoa Online",
+                cta_mid_desc: "Get special online rates with no hidden fees! Contact our reservation team via WhatsApp for pickup schedules or custom group packages.",
+                cta_mid_btn: "WhatsApp Us Now",
+                single_eyebrow: "Choose Your Favorite Ride",
+                single_heading: "Single Watersport Rides & Activities",
+                single_desc: "In addition to combo packages, we also offer 11 individual watersport activities that you can choose to match your preference.",
+                single_info: "Single ride prices include equipment & insurance",
+                single_price_label: "Online Price",
+                single_book_btn: "Book",
+                single_modal_prefix: "Single Activity:",
+                faq_eyebrow: "Information & Terms",
+                faq_heading: "Frequently Asked Questions (FAQ)",
+                faq1_q: "Do the package prices include hotel pickup and drop-off?",
+                faq1_a: "Yes! Free round-trip hotel transfer applies to watersport package bookings for a minimum of <strong>2 people</strong> covering Tanjung Benoa, Nusa Dua, Jimbaran, and Sanur.",
+                faq2_q: "What is the best time to enjoy watersports in Tanjung Benoa?",
+                faq2_a: "Watersport operations are open daily from <strong>09:00 AM to 04:00 PM WITA</strong>. The best time is in the morning between 09:00 AM and 12:00 PM WITA when the tide is high and the weather is sunny and calm.",
+                faq3_q: "How does payment work and can I pay on site?",
+                faq3_a: "It's super easy! Simply reserve your preferred date and package through the WhatsApp form on this website to lock in the online promo price. Payment can be made directly on site (Cash/QRIS/Transfer) before your activities begin.",
+                faq4_q: "What items should participants bring?",
+                faq4_a: "We recommend bringing a change of clothes, sunscreen, sunglasses, and a waterproof camera (optional). We already provide life jackets, diving gear, shower/changing rooms, and storage lockers.",
+                final_cta_title: "Experience a Thrilling Watersport Adventure in Bali With Us!",
+                final_cta_desc: "Book your favorite watersport activities online with family & friends right now.",
+                final_cta_btn: "Book Now!",
+                footer_desc: "Official marine tourism operator offering affordable watersport packages in Tanjung Benoa, Nusa Dua, Bali. Prioritizing safety, comfort, and your holiday satisfaction.",
+                footer_address: "Jl. Pratama, Tanjung Benoa, South Kuta, Badung Regency, Bali",
+                footer_hours: "Open Daily: 09:00 AM – 04:00 PM WITA",
+                footer_col2_title: "Watersport",
+                footer_link_pkg: "Value Watersport Packages",
+                footer_link_single: "Single Activities",
+                footer_link_about: "About Us",
+                footer_link_terms: "Terms & Conditions",
+                footer_copy: "Copyright @ 2026 Yoz Bali Watersport. All Rights Reserved",
+                footer_note: "Special rates apply exclusively to online bookings via this website.",
+                wa_admin_status: "Online Reservation Admin",
+                wa_bubble_msg: "Hello! How can we help you book your watersport package today? :)",
+                wa_float_btn: "Book Watersport Now!",
+                modal_subtitle: "Online Reservation Form",
+                modal_selected_label: "Selected Activity:",
+                modal_default_details: "Includes safety equipment, locker, instructor & insurance.",
+                modal_consult_pkg: "Watersport Package Consultation",
+                modal_ask_promo: "Ask About Bali Watersport Promos",
+                modal_online_res: "Online Watersport Reservation",
+                modal_book_now: "Book Tanjung Benoa Watersport",
+                modal_chat_admin: "Chat With Watersport Admin",
+                form_name_label: "Full Name *",
+                form_name_placeholder: "e.g. John Doe",
+                form_date_label: "Activity Date *",
+                form_pax_label: "Number of Participants *",
+                form_hotel_label: "Hotel / Pickup Location (Optional)",
+                form_hotel_placeholder: "e.g. Aston Kuta Hotel / Self Arrival",
+                form_submit_btn: "Send Booking via WhatsApp",
+                wa_self_arrival: "Self Arrival at Location",
+                wa_greeting: "Hello YOZ BALI WATERSPORT,",
+                wa_intro: "I would like to make an online reservation:",
+                wa_label_choice: "Selection:",
+                wa_label_detail: "Details:",
+                wa_label_name: "Name:",
+                wa_label_date: "Activity Date:",
+                wa_label_pax: "Participants:",
+                wa_pax_unit: "Pax",
+                wa_label_pickup: "Pickup Location:",
+                wa_closing: "Please let me know the schedule availability. Thank you!"
+            }
+        };
+
+        const badgeTranslationsEn = {
+            "Terlaris": "Best Seller",
+            "Favorit Keluarga": "Family Favorite",
+            "Adrenalin": "Adrenaline",
+            "Populer": "Popular",
+            "Ramah Anak": "Kid Friendly",
+            "Paling Hemat": "Best Budget",
+            "Best Value": "Best Value",
+            "4 Wahana Lengkap": "4 Complete Rides"
+        };
+
+        const rideTranslationsEn = {
+            "Wisata Pulau Penyu": "Turtle Island Tour"
+        };
+
+        const singleActivityTranslationsEn = {
+            "Banana Boat": {
+                name: "Banana Boat",
+                duration: "15 Mins",
+                price: "Rp80k",
+                desc: "Exciting banana-shaped inflatable boat ride pulled by a speedboat with friends or family."
+            },
+            "Parasailing Adventure": {
+                name: "Parasailing Adventure",
+                duration: "1 Round (±6 Mins)",
+                price: "Rp150k",
+                desc: "Soar high above Tanjung Benoa Beach and enjoy breathtaking panoramic ocean views from the sky."
+            },
+            "Jet Ski (With Instructor)": {
+                name: "Jet Ski (With Instructor)",
+                duration: "15 Mins",
+                price: "Rp160k",
+                desc: "Boost your adrenaline slicing through the waves on a powerful jet ski accompanied by an instructor."
+            },
+            "Rolling Donut": {
+                name: "Rolling Donut",
+                duration: "15 Mins",
+                price: "Rp100k",
+                desc: "Hold on tight inside a giant inflatable donut tube spinning excitedly across the water."
+            },
+            "Flying Fish": {
+                name: "Flying Fish",
+                duration: "2x Flights (±10 Mins)",
+                price: "Rp165k",
+                desc: "Feel the thrill of gliding and flying against the wind on a specially designed winged inflatable."
+            },
+            "Snorkeling": {
+                name: "Snorkeling",
+                duration: "1 Hour",
+                price: "Rp140k",
+                desc: "Explore vibrant tropical reef fish and clear shallow coral gardens."
+            },
+            "Scuba Diving": {
+                name: "Scuba Diving",
+                duration: "1x Dive (±30 Mins)",
+                price: "Rp325k",
+                desc: "Dive deeper to meet Bali's underwater marine life alongside certified diving instructors."
+            },
+            "Ocean Sea Walker": {
+                name: "Ocean Sea Walker",
+                duration: "30 Mins",
+                price: "Rp350k",
+                desc: "Walk effortlessly on the seabed wearing a waterproof oxygen helmet without needing swimming skills."
+            },
+            "Glass Bottom Boat + Pulau Penyu": {
+                name: "Glass Bottom Boat + Turtle Island",
+                duration: "1 - 1.5 Hours",
+                price: "Rp350k /Boat",
+                desc: "Enjoy underwater views through the boat's glass floor on the way to the Green Sea Turtle conservation."
+            },
+            "Wakeboarding": {
+                name: "Wakeboarding",
+                duration: "15 Mins",
+                price: "Rp250k",
+                desc: "Glide across the water on a wakeboard towed behind a high-speed boat."
+            },
+            "Flyboard Bali": {
+                name: "Flyboard Bali",
+                duration: "20 Mins",
+                price: "Rp550k",
+                desc: "Hover and fly above the sea surface propelled by futuristic water-jet thrusters."
+            }
+        };
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || translations.id[key] || key;
+        }
+
+        function formatPrice(priceStr) {
+            return currentLang === 'en' ? priceStr.replace(/rb\b/g, 'k') : priceStr;
+        }
+
+        // Render Packages Grid
+        function renderPackages(filter = currentFilter) {
+            const grid = document.getElementById('packages-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? packagesData 
+                : packagesData.filter(pkg => pkg.categories.includes(filter));
+
+            filtered.forEach(pkg => {
+                const pkgName = currentLang === 'en' ? pkg.name.replace('Paket Watersport', 'Watersport Package') : pkg.name;
+                const pkgPrice = formatPrice(pkg.price);
+                const pkgBadge = pkg.badge ? (currentLang === 'en' ? (badgeTranslationsEn[pkg.badge] || pkg.badge) : pkg.badge) : '';
+                const translatedRides = pkg.rides.map(ride => currentLang === 'en' ? (rideTranslationsEn[ride] || ride) : ride);
+
+                const badgeHtml = pkgBadge 
+                    ? `<span class="absolute top-3.5 left-3.5 bg-tropical-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full shadow-md">${pkgBadge}</span>` 
+                    : '';
+
+                const ridesListHtml = translatedRides.map(ride => `
+                    <li class="flex items-center gap-2.5 text-sm text-slate-700 font-medium">
+                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>${ride}</span>
+                    </li>
+                `).join('');
+
+                const modalSummary = `${pkgPrice} ${t('per_person')} — ${t('pkg_included_prefix')} ${translatedRides.join(', ')}`;
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-ocean-100">
+                            <img src="${pkg.image}" 
+                                 referrerpolicy="no-referrer"
+                                 onerror="this.src='https://placehold.co/700x450/0284c7/ffffff?text=${encodeURIComponent(pkgName)}'"
+                                 alt="${pkgName}" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            ${badgeHtml}
+                            <div class="absolute bottom-3 right-3 bg-ocean-900/90 backdrop-blur-md text-white px-3.5 py-1.5 rounded-xl border border-white/15">
+                                <span class="font-heading font-extrabold text-base text-tropical-400">${pkgPrice}</span>
+                                <span class="text-xs text-slate-200"> ${t('per_person')}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <h3 class="font-heading font-extrabold text-xl text-slate-900 mb-4">${pkgName}</h3>
+                            <ul class="space-y-2.5 mb-5">
+                                ${ridesListHtml}
+                            </ul>
+                            <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
+                                <i class="fa-solid fa-car-side text-ocean-600 mr-1"></i>
+                                ${t('pkg_card_note')}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-1">
+                        <button onclick="openBookingModal('${pkgName.replace(/'/g, "\\'")}', '${modalSummary.replace(/'/g, "\\'")}')" 
+                                class="w-full flex items-center justify-center gap-2 bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md shadow-ocean-600/20 transition-colors">
+                            <span>${t('pkg_card_btn')}</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Handler
+        function filterPackages(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.pkg-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = "pkg-filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ocean-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "pkg-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-ocean-400 transition-all";
+                }
+            });
+            renderPackages(filterType);
+        }
+
+        // Render 11 Single Activities
+        function renderSingleActivities() {
+            const grid = document.getElementById('activities-grid');
+            grid.innerHTML = '';
+
+            singleActivitiesData.forEach(item => {
+                const enItem = currentLang === 'en' ? singleActivityTranslationsEn[item.name] : null;
+                const itemName = enItem ? enItem.name : item.name;
+                const itemDuration = enItem ? enItem.duration : item.duration;
+                const itemPrice = enItem ? enItem.price : item.price;
+                const itemDesc = enItem ? enItem.desc : item.desc;
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-ocean-300 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden";
+                const topHeaderHtml = item.image
+                    ? `<div class="relative h-40 -mx-6 -mt-6 mb-4 overflow-hidden bg-ocean-100">
+                            <img src="${item.image}"
+                                 referrerpolicy="no-referrer"
+                                 onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=${encodeURIComponent(itemName)}'"
+                                 alt="${itemName}"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 text-xs font-semibold text-slate-700 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-slate-200 shadow-sm">
+                                <i class="fa-regular fa-clock text-ocean-500 mr-1"></i>${itemDuration}
+                            </span>
+                        </div>`
+                    : `<div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
+                                <i class="fa-regular fa-clock text-ocean-500 mr-1"></i>${itemDuration}
+                            </span>
+                        </div>`;
+                card.innerHTML = `
+                    <div>
+                        ${topHeaderHtml}
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">${itemName}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-5">${itemDesc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-slate-400 uppercase font-semibold">${t('single_price_label')}</span>
+                            <span class="font-heading font-extrabold text-lg text-ocean-700">${itemPrice}</span>
+                        </div>
+                        <button onclick="openBookingModal('${t('single_modal_prefix')} ${itemName.replace(/'/g, "\\'")}', '${itemPrice} (${itemDuration})')" 
+                                class="px-4 py-2.5 rounded-xl bg-white hover:bg-ocean-600 text-ocean-700 hover:text-white border border-ocean-200 hover:border-ocean-600 text-xs font-bold transition-colors">
+                            ${t('single_book_btn')}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal Booking Functions
+        let selectedBookingItem = "";
+        let selectedBookingSummary = "";
+
+        function openBookingModal(title, summary) {
+            selectedBookingItem = title;
+            selectedBookingSummary = summary;
+
+            document.getElementById('modal-title').textContent = title;
+            const summaryBox = document.getElementById('modal-summary-box');
+            
+            if (summary) {
+                summaryBox.classList.remove('hidden');
+                const parts = summary.split('—');
+                document.getElementById('modal-price-tag').textContent = parts[0].trim();
+                document.getElementById('modal-details-text').textContent = parts[1] ? parts[1].trim() : t('modal_default_details');
+            } else {
+                summaryBox.classList.add('hidden');
+            }
+
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('book-date').value = tomorrow.toISOString().split('T')[0];
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitWhatsAppBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const date = document.getElementById('book-date').value;
+            const pax = document.getElementById('book-pax').value;
+            const hotel = document.getElementById('book-hotel').value.trim() || t('wa_self_arrival');
+
+            const message = `${encodeURIComponent(t('wa_greeting'))}%0A%0A${encodeURIComponent(t('wa_intro'))}%0A` +
+                `• *${encodeURIComponent(t('wa_label_choice'))}* ${encodeURIComponent(selectedBookingItem)}%0A` +
+                (selectedBookingSummary ? `• *${encodeURIComponent(t('wa_label_detail'))}* ${encodeURIComponent(selectedBookingSummary)}%0A` : '') +
+                `• *${encodeURIComponent(t('wa_label_name'))}* ${encodeURIComponent(name)}%0A` +
+                `• *${encodeURIComponent(t('wa_label_date'))}* ${encodeURIComponent(date)}%0A` +
+                `• *${encodeURIComponent(t('wa_label_pax'))}* ${encodeURIComponent(pax)} ${encodeURIComponent(t('wa_pax_unit'))}%0A` +
+                `• *${encodeURIComponent(t('wa_label_pickup'))}* ${encodeURIComponent(hotel)}%0A%0A` +
+                `${encodeURIComponent(t('wa_closing'))}`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            closeBookingModal();
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.title = t('page_title');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+
+            const btnId = document.getElementById('btn-lang-id');
+            const btnEn = document.getElementById('btn-lang-en');
+            const mobileBadge = document.getElementById('mobile-lang-badge');
+
+            if (lang === 'id') {
+                btnId.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-ocean-700 shadow-sm transition-all";
+                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all";
+                mobileBadge.textContent = "ID";
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-ocean-700 shadow-sm transition-all";
+                btnId.className = "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all";
+                mobileBadge.textContent = "EN";
+            }
+
+            renderPackages(currentFilter);
+            renderSingleActivities();
+        }
+
+        function toggleMobileLang() {
+            setLanguage(currentLang === 'id' ? 'en' : 'id');
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPackages('all');
+            renderSingleActivities();
+        });
+    </script>
+</body>
+</html>
